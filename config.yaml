@@ -12,44 +12,46 @@ filters:
   # Engineer" — different words entirely. Use \bsde\b for the acronym and
   # list the spelled-out variants separately, as below.
   include_titles:
-    - '\b(software|backend|back-end|server|platform|infrastructure|infra|systems|distributed|cloud)\b.*\bengineer\b'
-    - '\bengineer\b.*\b(backend|back-end|platform|infrastructure|infra|systems|distributed)\b'
+    - '\b(software|full[\s-]?stack|backend|back[\s-]?end|cloud|web|application|platform)\b.*\b(engineer|developer)\b'
+    - '\b(engineer|developer)\b.*\b(full[\s-]?stack|backend|back[\s-]?end|node\.?js|javascript|angular|vue)\b'
+    - '\b(node\.?js|javascript|typescript|angular|vue(\.?js)?|python)\b.*\b(engineer|developer)\b'
     - '\bsde\b'
-    - '\bsde\s*-?\s*(i{1,3}|[123])\b'
+    - '\bsde\s*-?\s*(i{1,2}|[12])\b'
     - 'software development engineer'
     - 'software engineer'
-    - 'site reliability engineer'
-    - '\bsre\b'
     - 'member of technical staff'
-    # systems / networking track — matches your DPDK, packet-processing and
-    # kernel background. Drop these if you widen away from low-level work.
-    - '\bnetwork(ing)?\s+(software\s+)?engineer\b'
-    - '\b(kernel|embedded|firmware|driver|packet|dataplane|data plane)\b.*\bengineer\b'
-    - '\bengineer\b.*\b(kernel|packet|dataplane|networking|performance)\b'
-    - '\bperformance engineer\b'
-    - '\bsystems engineer\b'
-    - '\bc\+\+\b.*\bengineer\b'
-    - '\bengineer\b.*\bc\+\+\b'
 
   # Anything matching these is dropped even if an include matched.
   exclude_titles:
-    - '\b(staff|principal|distinguished|fellow|architect)\b'      # too senior for now
-    # "Senior" at 2.5 years is a consistent 3-4 from the screener — dropping it
-    # here is free, dropping it after an LLM call is not. Delete this line once
-    # you are ~4 years in, or if you want to stretch-apply anyway.
-    - '\bsenior\b'
+    - '\b(staff|principal|distinguished|fellow|architect)\b'              # too senior for now
+    # "Senior" at ~2.5-3 years is a consistent 3-4 from the screener — dropping
+    # it here is free, dropping it after an LLM call is not. Delete this line
+    # once you are ~4 years in, or if you want to stretch-apply anyway.
+    - '\b(senior|sr\.?|lead|tech lead)\b'
     - '\b(director|vp|vice president|head of|chief|cto)\b'
     - '\b(manager|management)\b'
-    - '\b(intern|internship|apprentice|trainee)\b'                # too junior
+    - '\b(intern|internship|apprentice|trainee|fresher)\b'                # too junior
     - '\b(sales|account executive|marketing|recruit|support|success)\b'
-    - '\b(frontend|front-end|ios|android|mobile|game|designer)\b' # wrong discipline
-    - '\b(data scientist|machine learning scientist|research scientist)\b'
+    - '\b(ios|android|mobile|flutter|react native|game|designer|ui/ux)\b' # wrong discipline
+    - '\b(data scientist|machine learning|ml engineer|ai researcher|research scientist)\b'
+    - '\b(qa|quality assurance|test engineer|sdet|manual test)\b'
+    - '\b(embedded|firmware|kernel|hardware|vlsi|asic|fpga|sap|salesforce|servicenow|mainframe)\b'
 
   # Substrings matched against "<location> <title>", case-insensitive.
   # Leave empty to accept every location.
   locations:
+    - gurugram
+    - gurgaon
+    - noida
+    - delhi
+    - ncr
     - bangalore
     - bengaluru
+    - hyderabad
+    - pune
+    - jaipur
+    - apac
+    - work from home
     - india
 
   # If true, anything reading as remote passes the location gate.
@@ -57,14 +59,14 @@ filters:
 
   # Drop postings older than this. Set to null to disable.
   # Boards often re-stamp `updated_at`, so this is a soft signal, not a promise.
-  max_age_days: 30
+  max_age_days: 15
 
 # --- LLM stages -------------------------------------------------------------
 screen_batch_size: 8      # jobs per screening call. Higher = cheaper, sloppier.
 screen_jd_chars: 1400     # JD truncation for screening
 draft_jd_chars: 6000      # JD truncation for drafting
-score_threshold: 7.0      # below this, no draft and no digest slot
-max_per_digest: 5         # hard cap on expensive draft calls per run
+score_threshold: 6.0      # below this, no draft and no digest slot
+max_per_digest: 25         # hard cap on expensive draft calls per run
 
 # --- paths ------------------------------------------------------------------
 companies_file: companies.yaml

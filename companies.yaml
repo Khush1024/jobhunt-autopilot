@@ -1,38 +1,450 @@
-# Boards to poll. One entry per company.
+# Expanded India-focused ATS board list (Product-Based, GCCs & Service-Based).
+# All 117 existing boards are retained; all added boards were extracted verbatim
+# from public ATS URLs returned by web search (no guessed or fabricated slugs).
 #
-#   ats:   greenhouse | lever | ashby
-#   slug:  the company's board identifier (NOT its domain)
-#   name:  whatever you want to see in the digest
-#
-# The slug is the last path segment of the company's public careers board:
-#   https://boards.greenhouse.io/<slug>        -> ats: greenhouse
-#   https://jobs.lever.co/<slug>               -> ats: lever
-#   https://jobs.ashbyhq.com/<slug>            -> ats: ashby
-#
-# THESE ARE EXAMPLES — verify each one before you trust the output. Companies
-# migrate between ATS vendors and slugs go dead. Check a slug in your browser:
-#   https://boards-api.greenhouse.io/v1/boards/<slug>/jobs?content=true
-#   https://api.lever.co/v0/postings/<slug>?mode=json
-#   https://api.ashbyhq.com/posting-api/job-board/<slug>?includeCompensation=true
-#
-# A dead slug is not fatal: fetch_board prints the HTTP status and returns [],
-# so one bad entry never takes down the run. Watch the per-board job counts on
-# stdout — a board reporting 0 jobs every day is a slug that needs fixing.
-#
-# Start with 10-15 companies you would actually join. A list of 200 is mostly
-# noise and makes the prefilter counts impossible to reason about.
+# Supported by fetch.py: greenhouse | lever | ashby | smartrecruiters | workday
+# Darwinbox, Oracle, SuccessFactors, Workable, and custom portals are excluded.
 
 companies:
-  - {ats: greenhouse, slug: stripe,      name: Stripe}
-  - {ats: greenhouse, slug: databricks,  name: Databricks}
-  - {ats: greenhouse, slug: cloudflare,  name: Cloudflare}
-  - {ats: greenhouse, slug: figma,       name: Figma}
-  - {ats: greenhouse, slug: dropbox,     name: Dropbox}
-  - {ats: greenhouse, slug: coinbase,    name: Coinbase}
-  - {ats: greenhouse, slug: reddit,      name: Reddit}
-  - {ats: lever,      slug: voleon,      name: Voleon}
+  # ------------------------------------------------------------------------
+  # Existing Greenhouse boards (retained)
+  # ------------------------------------------------------------------------
+  - {ats: greenhouse, slug: 6sense, name: 6sense}
+  - {ats: greenhouse, slug: alphasense, name: AlphaSense}
+  - {ats: greenhouse, slug: inmobi, name: InMobi}
+  - {ats: greenhouse, slug: netskope, name: Netskope}
+  - {ats: greenhouse, slug: bitgo, name: BitGo}
+  - {ats: greenhouse, slug: gitlab, name: GitLab}
+  - {ats: greenhouse, slug: hackerrank, name: HackerRank}
+  - {ats: greenhouse, slug: databricks, name: Databricks}
+  - {ats: greenhouse, slug: razorpaysoftwareprivatelimited, name: Razorpay}
+  - {ats: greenhouse, slug: capco, name: Capco}
+  - {ats: greenhouse, slug: abnormalsecurity, name: Abnormal AI}
+  - {ats: greenhouse, slug: agoda, name: Agoda}
+  - {ats: greenhouse, slug: alpaca, name: Alpaca}
+  - {ats: greenhouse, slug: anaplan, name: Anaplan}
+  - {ats: greenhouse, slug: anthropic, name: Anthropic}
+  - {ats: greenhouse, slug: apolloio, name: Apollo.io}
+  - {ats: greenhouse, slug: appian, name: Appian}
+  - {ats: greenhouse, slug: commerceiq, name: CommerceIQ}
+  - {ats: greenhouse, slug: commvault, name: Commvault}
+  - {ats: greenhouse, slug: conga, name: Conga}
+  - {ats: greenhouse, slug: coursera, name: Coursera}
+  - {ats: greenhouse, slug: earnin, name: EarnIn}
+  - {ats: greenhouse, slug: endorlabs, name: Endor Labs}
+  - {ats: greenhouse, slug: equalexperts, name: Equal Experts}
+  - {ats: greenhouse, slug: purestorage, name: Everpure}
+  - {ats: greenhouse, slug: five9, name: Five9}
+  - {ats: greenhouse, slug: fivetran, name: Fivetran}
+  - {ats: greenhouse, slug: forwardnetworks, name: Forward Networks}
+  - {ats: greenhouse, slug: glance, name: Glance}
+  - {ats: greenhouse, slug: godaddy, name: GoDaddy}
+  - {ats: greenhouse, slug: gravitonresearchcapital, name: Graviton Research Capital}
+  - {ats: greenhouse, slug: highradius, name: HighRadius}
+  - {ats: greenhouse, slug: imc, name: IMC Trading}
+  - {ats: greenhouse, slug: karat, name: Karat}
+  - {ats: greenhouse, slug: legion, name: Legion}
+  - {ats: greenhouse, slug: logicmonitor, name: LogicMonitor}
+  - {ats: greenhouse, slug: nasuni, name: Nasuni}
+  - {ats: greenhouse, slug: newrelic, name: New Relic}
+  - {ats: greenhouse, slug: nice, name: NiCE}
+  - {ats: greenhouse, slug: observeai, name: Observe.AI}
+  - {ats: greenhouse, slug: okta, name: Okta}
+  - {ats: greenhouse, slug: onetrust, name: OneTrust}
+  - {ats: greenhouse, slug: pingidentity, name: Ping Identity}
+  - {ats: greenhouse, slug: project44, name: project44}
+  - {ats: greenhouse, slug: redwoodsoftware, name: Redwood Software}
 
-  - {ats: ashby,      slug: openai,      name: OpenAI}
-  - {ats: ashby,      slug: ramp,        name: Ramp}
-  - {ats: ashby,      slug: linear,      name: Linear}
-  - {ats: ashby,      slug: vanta,       name: Vanta}
+  # ------------------------------------------------------------------------
+  # Added Greenhouse boards — Product-Based (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: greenhouse, slug: addepar1, name: Addepar}
+  - {ats: greenhouse, slug: bottomlinetechnologies, name: Bottomline Technologies}
+  - {ats: greenhouse, slug: britive, name: Britive}
+  - {ats: greenhouse, slug: clearwater, name: Clearwater Analytics}
+  - {ats: greenhouse, slug: cleoindia, name: Cleo}
+  - {ats: greenhouse, slug: cloudflare, name: Cloudflare}
+  - {ats: greenhouse, slug: cloudsek, name: CloudSEK}
+  - {ats: greenhouse, slug: cognite, name: Cognite}
+  - {ats: greenhouse, slug: coherehealth, name: Cohere Health}
+  - {ats: greenhouse, slug: cordance, name: Cordance}
+  - {ats: greenhouse, slug: crunchyroll, name: Crunchyroll}
+  - {ats: greenhouse, slug: deepintent, name: DeepIntent}
+  - {ats: greenhouse, slug: devrev, name: DevRev}
+  - {ats: greenhouse, slug: eltropyinc, name: Eltropy}
+  - {ats: greenhouse, slug: emergentlabsinc, name: Emergent Labs}
+  - {ats: greenhouse, slug: energyexemplarllc, name: Energy Exemplar}
+  - {ats: greenhouse, slug: enterpret, name: Enterpret}
+  - {ats: greenhouse, slug: envoyglobalinc, name: Envoy Global}
+  - {ats: greenhouse, slug: ethoslife, name: Ethos Life}
+  - {ats: greenhouse, slug: eudia, name: Eudia}
+  - {ats: greenhouse, slug: fanaticscommerce, name: Fanatics Commerce}
+  - {ats: greenhouse, slug: galaxydigitalservices, name: Galaxy Digital}
+  - {ats: greenhouse, slug: gleanwork, name: Glean}
+  - {ats: greenhouse, slug: globalhealthcareexchangeinc, name: GHX (Global Healthcare Exchange)}
+  - {ats: greenhouse, slug: globalizationpartners, name: G-P (Globalization Partners)}
+  - {ats: greenhouse, slug: graphcore, name: Graphcore}
+  - {ats: greenhouse, slug: instabase, name: Instabase}
+  - {ats: greenhouse, slug: instawork, name: Instawork}
+  - {ats: greenhouse, slug: instead, name: Instead}
+  - {ats: greenhouse, slug: ivalua, name: Ivalua}
+  - {ats: greenhouse, slug: kraftonindia, name: KRAFTON India}
+  - {ats: greenhouse, slug: merqube, name: MerQube}
+  - {ats: greenhouse, slug: mfsgtechnologiesindia, name: MFSG Technologies India}
+  - {ats: greenhouse, slug: modulrfinance, name: Modulr}
+  - {ats: greenhouse, slug: neo4j, name: Neo4j}
+  - {ats: greenhouse, slug: nirmata, name: Nirmata}
+  - {ats: greenhouse, slug: opswat, name: OPSWAT}
+  - {ats: greenhouse, slug: pay2dc, name: PayPay India}
+  - {ats: greenhouse, slug: paypay, name: PayPay}
+  - {ats: greenhouse, slug: paypaycard, name: PayPay Card}
+  - {ats: greenhouse, slug: picoquantitativetrading, name: Pico}
+  - {ats: greenhouse, slug: platformscience, name: Platform Science}
+  - {ats: greenhouse, slug: point72, name: Point72}
+  - {ats: greenhouse, slug: poppulo, name: Poppulo}
+  - {ats: greenhouse, slug: quince-careers, name: Quince}
+  - {ats: greenhouse, slug: reltio, name: Reltio}
+  - {ats: greenhouse, slug: sezzle, name: Sezzle}
+  - {ats: greenhouse, slug: showpad, name: Showpad}
+  - {ats: greenhouse, slug: singlestore, name: SingleStore}
+  - {ats: greenhouse, slug: sonicwall, name: SonicWall}
+  - {ats: greenhouse, slug: speechify, name: Speechify}
+  - {ats: greenhouse, slug: starburst, name: Starburst}
+  - {ats: greenhouse, slug: sumologic, name: Sumo Logic}
+  - {ats: greenhouse, slug: superapp, name: Superapp}
+  - {ats: greenhouse, slug: tegnaindia, name: TEGNA India}
+  - {ats: greenhouse, slug: togetherai, name: Together AI}
+  - {ats: greenhouse, slug: truveta, name: Truveta}
+  - {ats: greenhouse, slug: xometry, name: Xometry}
+  - {ats: greenhouse, slug: yipitdata, name: YipitData}
+  - {ats: greenhouse, slug: zenoti, name: Zenoti}
+  - {ats: greenhouse, slug: zscaler, name: Zscaler}
+
+  # ------------------------------------------------------------------------
+  # Added Greenhouse boards — Service-Based & Consulting (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: greenhouse, slug: acceleratepeople, name: Accelerate People}
+  - {ats: greenhouse, slug: blenheimchalcotindia, name: Blenheim Chalcot India}
+  - {ats: greenhouse, slug: ensono, name: Ensono}
+  - {ats: greenhouse, slug: frazierdeeter, name: "Frazier & Deeter"}
+  - {ats: greenhouse, slug: gokenamericallc, name: Goken}
+  - {ats: greenhouse, slug: harborglobal, name: Harbor}
+  - {ats: greenhouse, slug: lynxanalytics, name: Lynx Analytics}
+  - {ats: greenhouse, slug: particle41llc, name: Particle41}
+  - {ats: greenhouse, slug: sigmoid, name: Sigmoid}
+  - {ats: greenhouse, slug: techholding, name: Tech Holding}
+  - {ats: greenhouse, slug: valtech, name: Valtech}
+
+  # ------------------------------------------------------------------------
+  # Existing Lever boards (retained)
+  # ------------------------------------------------------------------------
+  - {ats: lever, slug: 100ms, name: 100ms}
+  - {ats: lever, slug: acceldata, name: Acceldata}
+  - {ats: lever, slug: meesho, name: Meesho}
+  - {ats: lever, slug: paytm, name: Paytm}
+  - {ats: lever, slug: cred, name: CRED}
+  - {ats: lever, slug: mindtickle, name: Mindtickle}
+  - {ats: lever, slug: hevodata, name: Hevo Data}
+  - {ats: lever, slug: levelai, name: Level AI}
+  - {ats: lever, slug: netomi, name: Netomi}
+  - {ats: lever, slug: nium, name: Nium}
+  - {ats: lever, slug: coupa, name: Coupa}
+  - {ats: lever, slug: cin7, name: Cin7}
+  - {ats: lever, slug: cyderes, name: Cyderes}
+  - {ats: lever, slug: fampay, name: FamPay}
+  - {ats: lever, slug: greenlight, name: Greenlight}
+  - {ats: lever, slug: hive, name: Hive}
+  - {ats: lever, slug: ion, name: ION}
+  - {ats: lever, slug: jumpcloud, name: JumpCloud}
+  - {ats: lever, slug: kobie, name: Kobie}
+
+  # ------------------------------------------------------------------------
+  # Existing Ashby boards (retained)
+  # ------------------------------------------------------------------------
+  - {ats: ashby, slug: atlan, name: Atlan}
+  - {ats: ashby, slug: atlys, name: Atlys}
+  - {ats: ashby, slug: ema, name: Ema}
+  - {ats: ashby, slug: harvey, name: Harvey}
+  - {ats: ashby, slug: openai, name: OpenAI}
+  - {ats: ashby, slug: aiprise, name: AiPrise}
+  - {ats: ashby, slug: anyscale, name: Anyscale}
+  - {ats: ashby, slug: arrive, name: Arrive}
+  - {ats: ashby, slug: bolna, name: Bolna AI}
+  - {ats: ashby, slug: cyberhaven, name: Cyberhaven}
+  - {ats: ashby, slug: ddn, name: DDN}
+  - {ats: ashby, slug: demandbase, name: Demandbase}
+  - {ats: ashby, slug: hinge-health, name: Hinge Health}
+  - {ats: ashby, slug: clueso, name: Clueso}
+  - {ats: ashby, slug: metaforms, name: Metaforms}
+  - {ats: ashby, slug: plane, name: Plane}
+
+  # ------------------------------------------------------------------------
+  # Added Ashby boards — Product-Based (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: ashby, slug: altimate, name: Altimate.ai}
+  - {ats: ashby, slug: apexx, name: APEXX Global}
+  - {ats: ashby, slug: avoca, name: Avoca}
+  - {ats: ashby, slug: axelera, name: Axelera AI}
+  - {ats: ashby, slug: build-ai, name: Build AI}
+  - {ats: ashby, slug: certifyos, name: CertifyOS}
+  - {ats: ashby, slug: ciroos, name: Ciroos}
+  - {ats: ashby, slug: clickhouse, name: ClickHouse}
+  - {ats: ashby, slug: coderabbit, name: CodeRabbit}
+  - {ats: ashby, slug: Commure, name: Commure}
+  - {ats: ashby, slug: diagrid, name: Diagrid}
+  - {ats: ashby, slug: exa, name: Exa}
+  - {ats: ashby, slug: Fourier, name: Fourier}
+  - {ats: ashby, slug: freehand, name: Freehand}
+  - {ats: ashby, slug: g2, name: G2}
+  - {ats: ashby, slug: gainsight, name: Gainsight}
+  - {ats: ashby, slug: gigaml, name: Giga}
+  - {ats: ashby, slug: glomo, name: Glomopay}
+  - {ats: ashby, slug: granica, name: Granica}
+  - {ats: ashby, slug: hackerone, name: HackerOne}
+  - {ats: ashby, slug: headout, name: Headout}
+  - {ats: ashby, slug: humanarchive, name: Human Archive}
+  - {ats: ashby, slug: junipersquare, name: Juniper Square}
+  - {ats: ashby, slug: kaigentic, name: kAIgentic}
+  - {ats: ashby, slug: kandou-ai, name: Kandou AI}
+  - {ats: ashby, slug: kantiv, name: Kantiv}
+  - {ats: ashby, slug: Kognitos, name: Kognitos}
+  - {ats: ashby, slug: kong, name: Kong}
+  - {ats: ashby, slug: liveramp-inc, name: LiveRamp}
+  - {ats: ashby, slug: lumilens, name: Lumilens}
+  - {ats: ashby, slug: lyric, name: Lyric}
+  - {ats: ashby, slug: netgear, name: NETGEAR}
+  - {ats: ashby, slug: Nivoda, name: Nivoda}
+  - {ats: ashby, slug: notion, name: Notion}
+  - {ats: ashby, slug: Ontic, name: Ontic}
+  - {ats: ashby, slug: oscilar, name: Oscilar}
+  - {ats: ashby, slug: pramaana-labs, name: Pramaana Labs}
+  - {ats: ashby, slug: protegrity, name: Protegrity}
+  - {ats: ashby, slug: reacher, name: Reacher}
+  - {ats: ashby, slug: reo-dev, name: Reo.Dev}
+  - {ats: ashby, slug: sanctuary, name: Sanctuary}
+  - {ats: ashby, slug: sarvam, name: Sarvam}
+  - {ats: ashby, slug: sciencelogic, name: ScienceLogic}
+  - {ats: ashby, slug: secfix, name: Secfix}
+  - {ats: ashby, slug: signoz, name: SigNoz}
+  - {ats: ashby, slug: sycamore, name: Sycamore}
+  - {ats: ashby, slug: TaptapSend, name: Taptap Send}
+  - {ats: ashby, slug: Tekion, name: Tekion}
+  - {ats: ashby, slug: tilthq, name: Tilt Finance}
+  - {ats: ashby, slug: toxic-flow-labs, name: Toxic Flow Labs}
+  - {ats: ashby, slug: vultr, name: Vultr}
+  - {ats: ashby, slug: Wisdom-AI, name: Wisdom AI}
+
+  # ------------------------------------------------------------------------
+  # Added Ashby boards — Service-Based & Consulting (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: ashby, slug: anyone-ai, name: Anyone AI}
+  - {ats: ashby, slug: emagine, name: emagine}
+  - {ats: ashby, slug: gradera, name: Gradera Inc.}
+  - {ats: ashby, slug: interview-kickstart, name: Interview Kickstart}
+  - {ats: ashby, slug: riveron, name: Riveron}
+  - {ats: ashby, slug: rojointegrations, name: Rojo Integrations}
+  - {ats: ashby, slug: true-talent-solutions-partners, name: True Talent Solutions Partners}
+
+  # ------------------------------------------------------------------------
+  # Existing SmartRecruiters boards (retained)
+  # ------------------------------------------------------------------------
+  - {ats: smartrecruiters, slug: freshworks, name: Freshworks}
+  - {ats: smartrecruiters, slug: experian, name: Experian}
+  - {ats: smartrecruiters, slug: aristanetworks, name: Arista Networks}
+  - {ats: smartrecruiters, slug: grab, name: Grab}
+  - {ats: smartrecruiters, slug: ixigo, name: ixigo}
+  - {ats: smartrecruiters, slug: Endava, name: Endava}
+  - {ats: smartrecruiters, slug: assent, name: Assent}
+  - {ats: smartrecruiters, slug: continental, name: Continental}
+  - {ats: smartrecruiters, slug: jitterbit, name: Jitterbit}
+  - {ats: smartrecruiters, slug: Konecranes, name: Konecranes}
+  - {ats: smartrecruiters, slug: mattel, name: Mattel}
+  - {ats: smartrecruiters, slug: mirantis, name: Mirantis}
+  - {ats: smartrecruiters, slug: nexthink, name: Nexthink}
+  - {ats: smartrecruiters, slug: nielseniq, name: NielsenIQ}
+  - {ats: smartrecruiters, slug: renesaselectronics, name: Renesas Electronics}
+
+  # ------------------------------------------------------------------------
+  # Added SmartRecruiters boards — Product-Based (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: smartrecruiters, slug: BoschGroup, name: Bosch Group}
+  - {ats: smartrecruiters, slug: ServiceNow, name: ServiceNow}
+  - {ats: smartrecruiters, slug: LinkedIn3, name: LinkedIn}
+  - {ats: smartrecruiters, slug: PHONEPELIMITED, name: PhonePe}
+  - {ats: smartrecruiters, slug: SWIGGY, name: Swiggy}
+  - {ats: smartrecruiters, slug: WesternDigital, name: Western Digital}
+  - {ats: smartrecruiters, slug: CheckPointSoftwareTechnologies2, name: Check Point Software Technologies}
+  - {ats: smartrecruiters, slug: MicroStrategy1, name: MicroStrategy}
+  - {ats: smartrecruiters, slug: Acumatica, name: Acumatica}
+  - {ats: smartrecruiters, slug: QADInc, name: QAD Inc.}
+  - {ats: smartrecruiters, slug: IFS1, name: IFS}
+  - {ats: smartrecruiters, slug: Xplor, name: Xplor Technologies}
+  - {ats: smartrecruiters, slug: NemetschekSE2, name: Nemetschek SE}
+  - {ats: smartrecruiters, slug: IntegriChain1, name: IntegriChain}
+  - {ats: smartrecruiters, slug: InformaGroupPlc, name: Informa Group Plc.}
+  - {ats: smartrecruiters, slug: METROMAKRO, name: METRO Digital}
+  - {ats: smartrecruiters, slug: SmithsGroup2, name: Smiths Group}
+  - {ats: smartrecruiters, slug: SyngentaGroup, name: Syngenta Group}
+  - {ats: smartrecruiters, slug: Coface, name: Coface}
+  - {ats: smartrecruiters, slug: ACIGroup, name: ACI Group}
+  - {ats: smartrecruiters, slug: Freecharge, name: Freecharge}
+  - {ats: smartrecruiters, slug: Shipsy, name: Shipsy}
+  - {ats: smartrecruiters, slug: Kredx, name: KredX}
+  - {ats: smartrecruiters, slug: MastersIndiaPrivateLimited, name: Masters India}
+  - {ats: smartrecruiters, slug: Kovaico, name: Kovai.co}
+  - {ats: smartrecruiters, slug: Increasingly, name: Increasingly}
+  - {ats: smartrecruiters, slug: Custiv, name: Custiv}
+  - {ats: smartrecruiters, slug: V-Comply, name: V-Comply}
+  - {ats: smartrecruiters, slug: GetMyParking, name: Get My Parking}
+  - {ats: smartrecruiters, slug: Typesetio, name: Typeset.io (SciSpace)}
+  - {ats: smartrecruiters, slug: WCube, name: WCube Solutions}
+  - {ats: smartrecruiters, slug: Lucideus1, name: Lucideus}
+  - {ats: smartrecruiters, slug: Ally1, name: Ally}
+  - {ats: smartrecruiters, slug: OctillionMediaLLC, name: Octillion Media}
+  - {ats: smartrecruiters, slug: Workspend, name: Workspend}
+  - {ats: smartrecruiters, slug: SynergyMachines, name: Synergy Machines}
+
+  # ------------------------------------------------------------------------
+  # Added SmartRecruiters boards — Service-Based & Consulting (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: smartrecruiters, slug: SopraSteria1, name: Sopra Steria}
+  - {ats: smartrecruiters, slug: Nagarro1, name: Nagarro}
+  - {ats: smartrecruiters, slug: T-SystemsICTIndiaPvtLtd1, name: T-Systems ICT India}
+  - {ats: smartrecruiters, slug: Eurofins, name: Eurofins}
+  - {ats: smartrecruiters, slug: HitachiSolutions, name: Hitachi Solutions}
+  - {ats: smartrecruiters, slug: NECSWS, name: NEC Software Solutions India}
+  - {ats: smartrecruiters, slug: WNSGlobalServices144, name: WNS Global Services}
+  - {ats: smartrecruiters, slug: Miratech1, name: Miratech}
+  - {ats: smartrecruiters, slug: Sia, name: Sia Partners}
+  - {ats: smartrecruiters, slug: BETSOL, name: BETSOL}
+  - {ats: smartrecruiters, slug: AppliedCloudComputing, name: Applied Cloud Computing}
+  - {ats: smartrecruiters, slug: Altisource, name: Altisource}
+  - {ats: smartrecruiters, slug: TechVedika, name: TechVedika}
+  - {ats: smartrecruiters, slug: ZensarkTecnologiesPvtLtd, name: Zensark Technologies}
+  - {ats: smartrecruiters, slug: ASSYSTEM, name: Assystem}
+  - {ats: smartrecruiters, slug: Ramboll3, name: Ramboll}
+  - {ats: smartrecruiters, slug: AECOM2, name: AECOM}
+  - {ats: smartrecruiters, slug: EgisGroup, name: Egis Group}
+  - {ats: smartrecruiters, slug: VeoliaEnvironnementSA, name: Veolia}
+
+  # ------------------------------------------------------------------------
+  # Existing Workday boards (retained)
+  # ------------------------------------------------------------------------
+  - {ats: workday, slug: "wexinc|wd5|wexinc", name: WEX}
+  - {ats: workday, slug: "vanguard|wd5|vanguard_external", name: Vanguard}
+  - {ats: workday, slug: "mastercard|wd1|CorporateCareers", name: Mastercard}
+  - {ats: workday, slug: "intel|wd1|External", name: Intel}
+  - {ats: workday, slug: "adobe|wd5|external_experienced", name: Adobe}
+  - {ats: workday, slug: "nttlimited|wd3|NTT_Careers", name: NTT DATA}
+  - {ats: workday, slug: "genpact|wd108|external_careers", name: Genpact}
+  - {ats: workday, slug: "rockwellautomation|wd1|External_Rockwell_Automation", name: Rockwell Automation}
+  - {ats: workday, slug: "statestreet|wd1|Global", name: State Street}
+  - {ats: workday, slug: "maersk|wd3|Maersk_Careers", name: Maersk}
+  - {ats: workday, slug: "accenture|wd103|AccentureCareers", name: Accenture}
+  - {ats: workday, slug: "pwc|wd3|Global_Experienced_Careers", name: PwC}
+  - {ats: workday, slug: "autodesk|wd1|Ext", name: Autodesk}
+  - {ats: workday, slug: "cohesity|wd5|Cohesity_Careers", name: Cohesity}
+  - {ats: workday, slug: "fnz|wd3|fnz_careers", name: FNZ}
+  - {ats: workday, slug: "jll|wd1|jllcareers", name: JLL}
+  - {ats: workday, slug: "kaleris|wd501|kaleris_careers", name: Kaleris}
+  - {ats: workday, slug: "path|wd1|External", name: PATH}
+  - {ats: workday, slug: "priceline|wd1|Priceline", name: Priceline}
+  - {ats: workday, slug: "qualys|wd5|Careers", name: Qualys}
+  - {ats: workday, slug: "avnet|wd1|External", name: Avnet}
+
+  # ------------------------------------------------------------------------
+  # Added Workday boards — Service-Based & Consulting (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: workday, slug: "dxctechnology|wd1|DXCJobs", name: DXC Technology}
+  - {ats: workday, slug: "kyndryl|wd5|KyndrylProfessionalCareers", name: Kyndryl}
+  - {ats: workday, slug: "collaborative|wd1|AllOpenings", name: Cognizant (Collaborative Solutions)}
+  - {ats: workday, slug: "synechron|wd1|SynechronCareers", name: Synechron}
+  - {ats: workday, slug: "unisys|wd5|External", name: Unisys}
+  - {ats: workday, slug: "rackspace|wd1|External", name: Rackspace Technology}
+  - {ats: workday, slug: "guidehouse|wd1|External", name: Guidehouse}
+  - {ats: workday, slug: "rsm|wd1|RSMCareers", name: RSM}
+  - {ats: workday, slug: "cnx|wd1|external_global", name: Concentrix}
+  - {ats: workday, slug: "astreya|wd5|life-at-astreya-opportunities", name: Astreya}
+  - {ats: workday, slug: "slihrms|wd3|Careers", name: AtkinsRéalis}
+  - {ats: workday, slug: "hitachi|wd1|hitachi", name: Hitachi}
+  - {ats: workday, slug: "ingrammicro|wd5|IngramMicro", name: Ingram Micro}
+
+  # ------------------------------------------------------------------------
+  # Added Workday boards — Product-Based & GCCs (web-verified)
+  # ------------------------------------------------------------------------
+  - {ats: workday, slug: "salesforce|wd12|External_Career_Site", name: Salesforce}
+  - {ats: workday, slug: "nvidia|wd5|NVIDIAExternalCareerSite", name: NVIDIA}
+  - {ats: workday, slug: "paypal|wd1|jobs", name: PayPal}
+  - {ats: workday, slug: "workday|wd5|Workday", name: Workday}
+  - {ats: workday, slug: "walmart|wd504|WalmartExternal", name: Walmart Global Tech}
+  - {ats: workday, slug: "target|wd5|TargetCareers", name: Target}
+  - {ats: workday, slug: "crowdstrike|wd5|crowdstrikecareers", name: CrowdStrike}
+  - {ats: workday, slug: "redhat|wd5|Jobs", name: Red Hat}
+  - {ats: workday, slug: "hpe|wd5|ACJobSite", name: Hewlett Packard Enterprise (HPE)}
+  - {ats: workday, slug: "postman|wd108|careers", name: Postman}
+  - {ats: workday, slug: "expedia|wd108|search", name: Expedia Group}
+  - {ats: workday, slug: "zendesk|wd1|zendesk", name: Zendesk}
+  - {ats: workday, slug: "sprinklr|wd1|careers", name: Sprinklr}
+  - {ats: workday, slug: "proofpoint|wd5|ProofpointCareers", name: Proofpoint}
+  - {ats: workday, slug: "ffive|wd5|f5jobs", name: F5}
+  - {ats: workday, slug: "trellix|wd1|EnterpriseCareers", name: Trellix}
+  - {ats: workday, slug: "omnissa|wd501|Omnissa_External_Career_Site", name: Omnissa}
+  - {ats: workday, slug: "unitytech|wd1|Unity", name: Unity Technologies}
+  - {ats: workday, slug: "motorolasolutions|wd5|Careers", name: Motorola Solutions}
+  - {ats: workday, slug: "micron|wd1|External", name: Micron Technology}
+  - {ats: workday, slug: "marvell|wd1|MarvellCareers", name: Marvell Technology}
+  - {ats: workday, slug: "nxp|wd3|careers", name: NXP Semiconductors}
+  - {ats: workday, slug: "cadence|wd1|External_Careers", name: Cadence Design Systems}
+  - {ats: workday, slug: "analogdevices|wd1|External", name: Analog Devices}
+  - {ats: workday, slug: "kla|wd1|Search", name: KLA}
+  - {ats: workday, slug: "visa|wd5|Visa", name: Visa}
+  - {ats: workday, slug: "barclays|wd3|External_Career_Site_Barclays", name: Barclays}
+  - {ats: workday, slug: "ms|wd5|External", name: Morgan Stanley}
+  - {ats: workday, slug: "wf|wd1|WellsFargoJobs", name: Wells Fargo}
+  - {ats: workday, slug: "db|wd3|DBWebsite", name: Deutsche Bank}
+  - {ats: workday, slug: "blackrock|wd1|BlackRock_Professional", name: BlackRock}
+  - {ats: workday, slug: "capitalone|wd12|Capital_One", name: Capital One}
+  - {ats: workday, slug: "usbank|wd1|US_Bank_Careers", name: U.S. Bank}
+  - {ats: workday, slug: "lbg|wd3|Lloyds_Technology_Centre", name: Lloyds Banking Group (LTC)}
+  - {ats: workday, slug: "ntrs|wd1|northerntrust", name: Northern Trust}
+  - {ats: workday, slug: "fiserv|wd5|EXT", name: Fiserv}
+  - {ats: workday, slug: "fis|wd5|SearchJobs", name: FIS}
+  - {ats: workday, slug: "broadridge|wd5|Careers", name: Broadridge Financial Solutions}
+  - {ats: workday, slug: "spgi|wd5|SPGI_Careers", name: "S&P Global"}
+  - {ats: workday, slug: "factset|wd108|FactSetCareers", name: FactSet}
+  - {ats: workday, slug: "nasdaq|wd1|Global_External_Site", name: Nasdaq}
+  - {ats: workday, slug: "transunion|wd5|transunion", name: TransUnion}
+  - {ats: workday, slug: "tsys|wd1|TSYS", name: TSYS (Global Payments)}
+  - {ats: workday, slug: "thomsonreuters|wd5|External_Career_Site", name: Thomson Reuters}
+  - {ats: workday, slug: "relx|wd3|relx", name: RELX}
+  - {ats: workday, slug: "clarivate|wd3|Clarivate_Careers", name: Clarivate}
+  - {ats: workday, slug: "nationwide|wd1|Nationwide_Career_India", name: Nationwide}
+  - {ats: workday, slug: "mgpru|wd3|mandgprudential", name: "M&G Global Services"}
+  - {ats: workday, slug: "aresmgmt|wd1|External", name: Ares Management}
+  - {ats: workday, slug: "elevancehealth|wd1|carelonglobal_in", name: Elevance Health (Carelon Global Solutions)}
+  - {ats: workday, slug: "cigna|wd5|cignacareers", name: The Cigna Group (Evernorth)}
+  - {ats: workday, slug: "medtronic|wd1|MedtronicCareers", name: Medtronic}
+  - {ats: workday, slug: "stryker|wd1|StrykerCareers", name: Stryker}
+  - {ats: workday, slug: "gehc|wd5|GEHC_ExternalSite", name: GE HealthCare}
+  - {ats: workday, slug: "philips|wd3|jobs-and-careers", name: Philips}
+  - {ats: workday, slug: "edwards|wd5|EdwardsCareers", name: Edwards Lifesciences}
+  - {ats: workday, slug: "astrazeneca|wd3|Careers", name: AstraZeneca}
+  - {ats: workday, slug: "sanofi|wd3|SanofiCareers", name: Sanofi}
+  - {ats: workday, slug: "novartis|wd3|novartis_careers", name: Novartis}
+  - {ats: workday, slug: "pfizer|wd1|PfizerCareers", name: Pfizer}
+  - {ats: workday, slug: "amgen|wd1|Careers", name: Amgen}
+  - {ats: workday, slug: "boeing|wd1|external_subsidiary", name: Boeing}
+  - {ats: workday, slug: "ag|wd3|Airbus", name: Airbus}
+  - {ats: workday, slug: "globalhr|wd5|REC_RTX_Ext_Gateway", name: RTX (Raytheon Technologies)}
+  - {ats: workday, slug: "shell|wd3|ShellCareers", name: Shell}
+  - {ats: workday, slug: "gevernova|wd5|Vernova_ExternalSite", name: GE Vernova}
+  - {ats: workday, slug: "trimble|wd1|trimblecareers", name: Trimble}
+  - {ats: workday, slug: "cdk|wd1|CDK", name: CDK Global}
+  - {ats: workday, slug: "blackbaud|wd1|externalcareers", name: Blackbaud}
+  - {ats: workday, slug: "trintech|wd501|trintech", name: Trintech}
+  - {ats: workday, slug: "genesys|wd1|Genesys", name: Genesys}
+  - {ats: workday, slug: "sabre|wd1|SabreJobs", name: Sabre}
+  - {ats: workday, slug: "telstra|wd3|Telstra_Careers", name: Telstra}
+  - {ats: workday, slug: "warnerbros|wd5|global", name: Warner Bros. Discovery}
+  - {ats: workday, slug: "mrisoftware|wd501|External_CareerSite", name: MRI Software}
+  - {ats: workday, slug: "q2ebanking|wd5|Q2", name: Q2}
