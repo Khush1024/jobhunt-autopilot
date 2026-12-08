@@ -6,9 +6,10 @@ have nothing installed.
 **Time:** about 20 minutes. **Cost:** ₹0 — the free tier of any provider covers
 this comfortably, because a full day of running is only ~10 API calls.
 
-**What you end up with:** an email every weekday morning with the 5 jobs worth
-your time, each with tailored resume bullets, honest gaps, and a draft cover
-note. You read it, edit it, and apply yourself. The tool never submits anything.
+**What you end up with:** an email every weekday morning with up to 5 qualifying
+jobs worth your time, each with tailored resume bullets, honest gaps, and a
+draft cover note. You read it, edit it, and apply yourself. The tool never
+submits anything.
 
 ---
 

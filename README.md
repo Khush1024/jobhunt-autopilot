@@ -94,6 +94,10 @@ score_threshold: 7.0
 max_per_digest: 5
 ```
 
+`max_per_digest: 5` caps the jobs in the digest and the number of expensive
+draft calls. The digest also excludes jobs below `score_threshold`, so the
+email may contain fewer than five jobs.
+
 > **`sde` does not match "Software Development Engineer".** They share no
 > substring. Use `\bsde\b` for the acronym *and* list the spelled-out variants
 > separately, or you'll silently miss half of Amazon-style postings. There's a

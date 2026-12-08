@@ -18,7 +18,8 @@ One daily run:
 1. **Fetch** — pull open postings from public ATS APIs (no auth, no scraping)
 2. **Prefilter** — deterministic regex/location/freshness gate, no LLM
 3. **Screen** — cheap LLM pass scores each surviving job 0–10 against my resume
-4. **Draft** — expensive LLM pass writes an application kit for the top ~5
+4. **Draft** — expensive LLM pass writes an application kit for up to
+   `max_per_digest` jobs that meet `score_threshold`
 5. **Digest** — build an HTML email and send it to me
 6. **Track** — record everything in a JSON store + CSV export
 

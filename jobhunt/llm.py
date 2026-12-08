@@ -3,7 +3,8 @@
 Cost lives here, so the two stages are deliberately lopsided:
 
   screen  batch ~8 jobs per call, JD truncated to ~1400 chars, cheapest model
-  draft   one call per job, ~6000 chars of JD, best model, only for the top ~5
+  draft   one call per job, ~6000 chars of JD, best model, only for the jobs
+          selected by score_threshold and max_per_digest
 
 Both stages take an optional (provider, model) pair so tests can inject a stub
 and so you can point screening at Groq while drafting stays on Claude.
